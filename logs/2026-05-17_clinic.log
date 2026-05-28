@@ -1,0 +1,372 @@
+2026-05-17 11:36:57,624 - INFO - [system] - Application started successfully.
+2026-05-17 11:39:01,506 - INFO - [system] - Application started successfully.
+2026-05-17 11:46:44,085 - INFO - [system] - Application started successfully.
+2026-05-17 11:47:09,430 - INFO - [system] - Application started successfully.
+2026-05-17 11:47:09,950 - INFO - [system] - Application started successfully.
+2026-05-17 11:47:11,367 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 11:47:41,758 - INFO - [127.0.0.1] - Successful login: User 'Receptionist' as receptionist (REC001)
+2026-05-17 11:47:41,759 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 11:47:42,305 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 11:47:42,414 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:47:42,424 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 11:47:48,894 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:47:56,279 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:48:04,150 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 11:48:04,545 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 11:48:52,577 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:03,196 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:13,095 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:19,109 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 11:49:19,173 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:19,176 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 11:49:22,603 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:28,748 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 302
+2026-05-17 11:49:28,757 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 11:49:28,831 - INFO - [127.0.0.1] - GET /favicon.ico - Status: 404
+2026-05-17 11:49:29,178 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:32,590 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:32,708 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 11:49:32,779 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:49:32,779 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 11:49:53,830 - INFO - [system] - Application started successfully.
+2026-05-17 11:50:06,430 - INFO - [system] - Application started successfully.
+2026-05-17 11:51:15,028 - INFO - [127.0.0.1] - Successful login: User 'Receptionist' as receptionist (REC001)
+2026-05-17 11:51:15,031 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 11:51:15,577 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 11:51:15,894 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:51:15,896 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 11:51:19,679 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 11:51:23,284 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:51:23,981 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 11:51:27,951 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 11:51:29,651 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 11:51:39,765 - INFO - [127.0.0.1] - GET /api/receptionist/auto-assign - Status: 200
+2026-05-17 11:51:40,554 - INFO - [127.0.0.1] - GET /api/receptionist/auto-assign - Status: 200
+2026-05-17 11:51:41,610 - INFO - [127.0.0.1] - GET /api/receptionist/auto-assign - Status: 200
+2026-05-17 11:51:56,926 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 11:52:18,376 - INFO - [127.0.0.1] - GET /api/receptionist/time-slots/DOC003/2026-05-17 - Status: 200
+2026-05-17 11:57:36,817 - INFO - [system] - Application started successfully.
+2026-05-17 11:57:58,012 - INFO - [system] - Application started successfully.
+2026-05-17 11:58:23,278 - INFO - [system] - Application started successfully.
+2026-05-17 11:58:38,654 - INFO - [system] - Application started successfully.
+2026-05-17 12:00:42,194 - INFO - [system] - Application started successfully.
+2026-05-17 12:01:05,919 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 302
+2026-05-17 12:01:05,951 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:02:46,956 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 12:02:47,072 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 12:02:47,076 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:02:47,140 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 12:02:51,377 - INFO - [127.0.0.1] - GET / - Status: 302
+2026-05-17 12:02:51,392 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 12:02:51,438 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 12:02:51,439 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 12:02:51,443 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:02:53,468 - INFO - [127.0.0.1] - Logout: User REC001
+2026-05-17 12:02:53,469 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-17 12:02:53,480 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:02:55,714 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:03:17,040 - INFO - [system] - Application started successfully.
+2026-05-17 12:03:17,611 - INFO - [system] - Application started successfully.
+2026-05-17 12:03:19,517 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:03:37,793 - INFO - [127.0.0.1] - Successful login: User 'Ramesh Patel' as patient (PAT001)
+2026-05-17 12:03:37,793 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 12:03:38,342 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 12:03:38,432 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 12:03:38,441 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 12:03:38,560 - INFO - [127.0.0.1] - GET /api/patient/PAT001/history - Status: 200
+2026-05-17 12:03:51,549 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC004/2026-05-17 - Status: 403
+2026-05-17 12:03:55,812 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC004/2026-05-17 - Status: 403
+2026-05-17 12:03:59,877 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC003/2026-05-17 - Status: 403
+2026-05-17 12:05:12,304 - INFO - [system] - Application started successfully.
+2026-05-17 12:05:22,834 - INFO - [system] - Application started successfully.
+2026-05-17 12:08:03,788 - INFO - [system] - Application started successfully.
+2026-05-17 12:08:04,299 - INFO - [system] - Application started successfully.
+2026-05-17 12:08:06,361 - INFO - [127.0.0.1] - GET / - Status: 302
+2026-05-17 12:08:06,404 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 12:08:06,559 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 12:08:29,244 - INFO - [system] - Application started successfully.
+2026-05-17 12:08:29,759 - INFO - [system] - Application started successfully.
+2026-05-17 12:08:31,384 - INFO - [127.0.0.1] - GET / - Status: 302
+2026-05-17 12:08:31,418 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 12:08:31,573 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 12:09:19,935 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC003/2026-05-17 - Status: 200
+2026-05-17 12:09:42,642 - INFO - [system] - Application started successfully.
+2026-05-17 12:10:15,340 - INFO - [system] - Application started successfully.
+2026-05-17 12:11:14,254 - INFO - [system] - Application started successfully.
+2026-05-17 12:11:14,716 - INFO - [system] - Application started successfully.
+2026-05-17 12:11:16,334 - INFO - [127.0.0.1] - Session cleared on startup/logout: PAT001
+2026-05-17 12:11:16,335 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:11:16,378 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:11:19,891 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:12:51,964 - INFO - [system] - Application started successfully.
+2026-05-17 12:23:37,850 - INFO - [system] - Application started successfully.
+2026-05-17 12:23:38,371 - INFO - [system] - Application started successfully.
+2026-05-17 12:23:40,401 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:23:40,446 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:23:51,278 - INFO - [127.0.0.1] - Successful login: User 'Ramesh Patel' as patient (PAT001)
+2026-05-17 12:23:51,280 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 12:23:51,819 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 12:23:51,856 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 12:23:51,859 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 12:23:51,861 - INFO - [127.0.0.1] - GET /api/patient/PAT001/history - Status: 200
+2026-05-17 12:23:56,942 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC003/2026-05-17 - Status: 200
+2026-05-17 12:24:22,314 - INFO - [127.0.0.1] - POST /api/patient/book-appointment - Status: 500
+2026-05-17 12:24:25,405 - INFO - [127.0.0.1] - POST /api/patient/book-appointment - Status: 500
+2026-05-17 12:25:59,135 - INFO - [system] - Application started successfully.
+2026-05-17 12:28:41,650 - INFO - [system] - Application started successfully.
+2026-05-17 12:28:42,210 - INFO - [system] - Application started successfully.
+2026-05-17 12:28:43,369 - INFO - [127.0.0.1] - Session cleared on startup/logout: PAT001
+2026-05-17 12:28:43,370 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:28:43,406 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:28:59,958 - INFO - [127.0.0.1] - Successful login: User 'Ramesh Patel' as patient (PAT001)
+2026-05-17 12:28:59,959 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 12:29:00,490 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 12:29:00,525 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 12:29:00,531 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 12:29:00,660 - INFO - [127.0.0.1] - GET /api/patient/PAT001/history - Status: 200
+2026-05-17 12:29:05,361 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC003/2026-05-17 - Status: 200
+2026-05-17 12:29:11,167 - INFO - [127.0.0.1] - POST /api/patient/book-appointment - Status: 201
+2026-05-17 12:29:11,199 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 12:29:20,481 - INFO - [127.0.0.1] - Logout: User PAT001
+2026-05-17 12:29:20,482 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-17 12:29:20,496 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:29:20,506 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:29:30,032 - INFO - [127.0.0.1] - Successful login: User 'Receptionist' as receptionist (REC001)
+2026-05-17 12:29:30,033 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 12:29:30,559 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-17 12:29:30,599 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-17 12:29:30,600 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 12:29:30,604 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:29:35,742 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:29:38,299 - INFO - [127.0.0.1] - POST /api/receptionist/approve/APP009 - Status: 200
+2026-05-17 12:29:38,316 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:29:38,320 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 12:29:40,737 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 12:29:41,835 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:29:42,953 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-17 12:29:50,786 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-17 12:29:52,505 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-17 12:32:23,156 - INFO - [system] - Application started successfully.
+2026-05-17 12:32:38,718 - INFO - [system] - Application started successfully.
+2026-05-17 12:34:15,541 - INFO - [system] - Application started successfully.
+2026-05-17 12:34:24,401 - INFO - [system] - Application started successfully.
+2026-05-17 12:38:17,360 - INFO - [127.0.0.1] - Logout: User REC001
+2026-05-17 12:38:17,361 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-17 12:38:17,395 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:38:17,449 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:38:44,087 - INFO - [127.0.0.1] - Successful login: User 'Pharmacist' as pharmacist (PHA001)
+2026-05-17 12:38:44,088 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 12:38:44,630 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 200
+2026-05-17 12:38:44,713 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:38:55,302 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:38:58,784 - INFO - [system] - Application started successfully.
+2026-05-17 12:39:18,778 - INFO - [system] - Application started successfully.
+2026-05-17 12:39:37,175 - INFO - [system] - Application started successfully.
+2026-05-17 12:39:37,735 - INFO - [system] - Application started successfully.
+2026-05-17 12:39:39,367 - INFO - [127.0.0.1] - Session cleared on startup/logout: PHA001
+2026-05-17 12:39:39,368 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:39:39,405 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:39:45,178 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:39:45,819 - INFO - [system] - Application started successfully.
+2026-05-17 12:40:00,181 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:40:07,646 - INFO - [system] - Application started successfully.
+2026-05-17 12:40:15,184 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:40:30,186 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:41:23,192 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:42:23,185 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:43:23,190 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:44:23,186 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:45:23,178 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:46:23,185 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:47:05,716 - INFO - [system] - Application started successfully.
+2026-05-17 12:47:21,303 - INFO - [system] - Application started successfully.
+2026-05-17 12:47:23,202 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:48:23,197 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:49:23,193 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:50:23,192 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:51:24,668 - INFO - [system] - Application started successfully.
+2026-05-17 12:51:25,166 - INFO - [system] - Application started successfully.
+2026-05-17 12:51:25,417 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:51:30,592 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:51:52,026 - INFO - [system] - Application started successfully.
+2026-05-17 12:51:59,590 - INFO - [system] - Application started successfully.
+2026-05-17 12:52:00,055 - INFO - [system] - Application started successfully.
+2026-05-17 12:52:00,292 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:52:01,422 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 12:52:01,454 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 12:52:15,182 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 401
+2026-05-17 12:52:22,911 - INFO - [127.0.0.1] - Successful login: User 'Pharmacist' as pharmacist (PHA001)
+2026-05-17 12:52:22,912 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 12:52:23,456 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 200
+2026-05-17 12:52:23,551 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:52:30,186 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:52:36,163 - INFO - [127.0.0.1] - GET /reports - Status: 200
+2026-05-17 12:52:36,243 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 403
+2026-05-17 12:52:36,383 - INFO - [127.0.0.1] - GET /api/reports/daily - Status: 200
+2026-05-17 12:52:39,192 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:52:46,224 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 403
+2026-05-17 12:52:47,570 - INFO - [127.0.0.1] - GET /api/reports/medicine/stock - Status: 200
+2026-05-17 12:52:54,190 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:53:09,190 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:53:24,186 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:53:28,127 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:53:29,682 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:53:39,184 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:53:54,179 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:54:09,184 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:55:10,197 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:56:11,189 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:57:12,198 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:57:36,068 - INFO - [system] - Application started successfully.
+2026-05-17 12:57:36,604 - INFO - [system] - Application started successfully.
+2026-05-17 12:58:13,190 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:59:14,199 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 12:59:25,042 - INFO - [system] - Application started successfully.
+2026-05-17 13:00:15,178 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:00:35,818 - INFO - [system] - Application started successfully.
+2026-05-17 13:00:47,983 - INFO - [system] - Application started successfully.
+2026-05-17 13:01:00,192 - INFO - [system] - Application started successfully.
+2026-05-17 13:01:12,384 - INFO - [system] - Application started successfully.
+2026-05-17 13:01:16,178 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:01:26,704 - INFO - [system] - Application started successfully.
+2026-05-17 13:01:35,888 - INFO - [system] - Application started successfully.
+2026-05-17 13:02:17,199 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:03:18,195 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:04:19,196 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:05:20,192 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:05:47,604 - INFO - [system] - Application started successfully.
+2026-05-17 13:05:54,646 - INFO - [system] - Application started successfully.
+2026-05-17 13:05:59,592 - INFO - [system] - Application started successfully.
+2026-05-17 13:06:14,128 - INFO - [system] - Application started successfully.
+2026-05-17 13:42:23,354 - INFO - [system] - Application started successfully.
+2026-05-17 13:43:57,781 - INFO - [system] - Application started successfully.
+2026-05-17 13:44:02,769 - INFO - [system] - Application started successfully.
+2026-05-17 13:44:03,274 - INFO - [system] - Application started successfully.
+2026-05-17 13:44:05,357 - INFO - [127.0.0.1] - Session cleared on startup/logout: PHA001
+2026-05-17 13:44:05,357 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 13:44:05,397 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 13:44:17,257 - INFO - [127.0.0.1] - Successful login: User 'Pharmacist' as pharmacist (PHA001)
+2026-05-17 13:44:17,257 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 13:44:17,789 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 200
+2026-05-17 13:44:17,837 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:44:23,196 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 13:44:24,614 - INFO - [127.0.0.1] - GET /reports - Status: 200
+2026-05-17 13:44:24,655 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 403
+2026-05-17 13:44:24,714 - INFO - [127.0.0.1] - GET /api/reports/daily - Status: 200
+2026-05-17 13:44:54,327 - INFO - [system] - Application started successfully.
+2026-05-17 13:44:55,038 - INFO - [127.0.0.1] - GET /reports - Status: 200
+2026-05-17 13:44:55,177 - INFO - [127.0.0.1] - GET /api/reports/daily - Status: 200
+2026-05-17 13:44:55,184 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 13:45:01,827 - INFO - [127.0.0.1] - GET /api/reports/medicine/stock - Status: 200
+2026-05-17 13:45:06,954 - INFO - [127.0.0.1] - Logout: User PHA001
+2026-05-17 13:45:06,955 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-17 13:45:06,978 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 13:45:07,011 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 13:45:15,118 - INFO - [127.0.0.1] - Successful login: User 'Ramesh Patel' as patient (PAT001)
+2026-05-17 13:45:15,119 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 13:45:15,668 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 13:45:15,754 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 13:45:15,785 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 13:45:23,200 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:45:52,903 - INFO - [system] - Application started successfully.
+2026-05-17 13:46:23,184 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:47:23,191 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:47:33,792 - INFO - [system] - Application started successfully.
+2026-05-17 13:47:43,129 - INFO - [system] - Application started successfully.
+2026-05-17 13:48:23,195 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:49:23,192 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:50:23,185 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:51:23,201 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:52:23,185 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 403
+2026-05-17 13:52:52,514 - INFO - [system] - Application started successfully.
+2026-05-17 13:53:01,767 - INFO - [system] - Application started successfully.
+2026-05-17 13:54:09,844 - INFO - [system] - Application started successfully.
+2026-05-17 13:54:30,706 - INFO - [system] - Application started successfully.
+2026-05-17 14:01:24,280 - INFO - [system] - Application started successfully.
+2026-05-17 14:01:32,484 - INFO - [system] - Application started successfully.
+2026-05-17 14:01:33,006 - INFO - [system] - Application started successfully.
+2026-05-17 14:01:34,508 - INFO - [127.0.0.1] - Session cleared on startup/logout: PAT001
+2026-05-17 14:01:34,509 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 14:01:34,536 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 14:01:47,284 - INFO - [127.0.0.1] - Successful login: User 'Ramesh Patel' as patient (PAT001)
+2026-05-17 14:01:47,286 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 14:01:48,230 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 14:01:48,330 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 14:01:48,334 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 14:01:48,460 - INFO - [127.0.0.1] - GET /api/patient/PAT001/history - Status: 200
+2026-05-17 14:01:55,617 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC004/2026-05-17 - Status: 200
+2026-05-17 14:02:09,754 - INFO - [127.0.0.1] - POST /api/patient/book-appointment - Status: 201
+2026-05-17 14:02:09,768 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 14:43:01,640 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 302
+2026-05-17 14:59:28,611 - INFO - [127.0.0.1] - GET /favicon.ico - Status: 404
+2026-05-17 14:59:36,402 - INFO - [127.0.0.1] - GET /reports - Status: 200
+2026-05-17 14:59:36,802 - INFO - [127.0.0.1] - GET /api/reports/daily - Status: 200
+2026-05-17 14:59:37,885 - INFO - [127.0.0.1] - GET / - Status: 302
+2026-05-17 16:07:00,210 - INFO - [system] - Application started successfully.
+2026-05-17 16:07:22,174 - INFO - [system] - Application started successfully.
+2026-05-17 16:09:17,692 - INFO - [system] - Application started successfully.
+2026-05-17 16:11:33,693 - INFO - [system] - Application started successfully.
+2026-05-17 16:12:04,608 - INFO - [system] - Application started successfully.
+2026-05-17 16:12:09,125 - INFO - [system] - Application started successfully.
+2026-05-17 16:12:09,700 - INFO - [system] - Application started successfully.
+2026-05-17 16:12:10,465 - INFO - [127.0.0.1] - Session cleared on startup/logout: PAT001
+2026-05-17 16:12:10,465 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 16:12:10,517 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 16:12:20,760 - WARNING - [127.0.0.1] - Failed login attempt: Invalid password for user 'Pharmacist' (pharmacist)
+2026-05-17 16:12:20,765 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-17 16:12:29,602 - INFO - [127.0.0.1] - Successful login: User 'Pharmacist' as pharmacist (PHA001)
+2026-05-17 16:12:29,604 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 16:12:30,143 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 200
+2026-05-17 16:12:30,230 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 16:12:35,949 - INFO - [127.0.0.1] - GET /reports - Status: 200
+2026-05-17 16:12:36,002 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 16:12:36,030 - INFO - [127.0.0.1] - GET /api/reports/daily - Status: 200
+2026-05-17 16:12:38,186 - INFO - [127.0.0.1] - GET /api/reports/revenue-trends - Status: 500
+2026-05-17 16:12:39,051 - INFO - [127.0.0.1] - GET /api/reports/trends - Status: 200
+2026-05-17 16:12:42,458 - INFO - [127.0.0.1] - GET /api/reports/revenue-trends - Status: 500
+2026-05-17 16:12:44,866 - INFO - [127.0.0.1] - GET /api/reports/trends - Status: 200
+2026-05-17 16:12:49,170 - INFO - [127.0.0.1] - GET /api/reports/demographics - Status: 200
+2026-05-17 16:12:52,172 - INFO - [127.0.0.1] - GET /api/reports/prescriptions - Status: 200
+2026-05-17 16:12:52,978 - INFO - [127.0.0.1] - GET /api/reports/departments - Status: 200
+2026-05-17 16:12:54,277 - INFO - [127.0.0.1] - GET /api/reports/demographics - Status: 200
+2026-05-17 16:12:57,861 - INFO - [127.0.0.1] - GET /api/reports/prescriptions - Status: 200
+2026-05-17 16:12:59,070 - INFO - [127.0.0.1] - GET /api/reports/departments - Status: 200
+2026-05-17 16:13:01,246 - INFO - [127.0.0.1] - GET /api/reports/medicine/stock - Status: 200
+2026-05-17 16:13:01,965 - INFO - [127.0.0.1] - GET /api/reports/departments - Status: 200
+2026-05-17 16:13:05,865 - INFO - [127.0.0.1] - GET /api/reports/medicine/stock - Status: 200
+2026-05-17 16:13:09,714 - INFO - [127.0.0.1] - GET /api/reports/departments - Status: 200
+2026-05-17 16:13:56,408 - INFO - [system] - Application started successfully.
+2026-05-17 16:13:56,934 - INFO - [system] - Application started successfully.
+2026-05-17 16:13:58,397 - INFO - [127.0.0.1] - Session cleared on startup/logout: PHA001
+2026-05-17 16:13:58,398 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-17 16:13:58,447 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 16:14:08,146 - INFO - [127.0.0.1] - Successful login: User 'Pharmacist' as pharmacist (PHA001)
+2026-05-17 16:14:08,146 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 16:14:08,692 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 200
+2026-05-17 16:14:08,735 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-17 16:14:10,881 - INFO - [127.0.0.1] - GET /reports - Status: 200
+2026-05-17 16:14:10,919 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 16:14:10,924 - INFO - [127.0.0.1] - GET /api/reports/daily - Status: 200
+2026-05-17 16:14:12,379 - INFO - [127.0.0.1] - GET /api/reports/trends - Status: 200
+2026-05-17 16:14:14,625 - INFO - [127.0.0.1] - GET /api/reports/departments - Status: 200
+2026-05-17 16:14:15,456 - INFO - [127.0.0.1] - GET /api/reports/medicine/stock - Status: 200
+2026-05-17 16:14:16,423 - INFO - [127.0.0.1] - GET /api/reports/departments - Status: 200
+2026-05-17 16:14:18,643 - INFO - [127.0.0.1] - GET /api/reports/medicine/stock - Status: 200
+2026-05-17 16:21:24,390 - INFO - [system] - Application started successfully.
+2026-05-17 16:22:17,171 - INFO - [system] - Application started successfully.
+2026-05-17 16:23:01,614 - INFO - [system] - Application started successfully.
+2026-05-17 16:23:43,391 - INFO - [system] - Application started successfully.
+2026-05-17 16:29:00,864 - INFO - [system] - Application started successfully.
+2026-05-17 16:29:10,289 - INFO - [system] - Application started successfully.
+2026-05-17 16:47:13,042 - INFO - [system] - Application started successfully.
+2026-05-17 16:47:47,142 - INFO - [system] - Application started successfully.
+2026-05-17 16:47:53,306 - INFO - [system] - Application started successfully.
+2026-05-17 16:48:04,829 - INFO - [system] - Application started successfully.
+2026-05-17 16:48:14,246 - INFO - [system] - Application started successfully.
+2026-05-17 16:48:51,404 - INFO - [system] - Application started successfully.
+2026-05-17 16:48:58,542 - INFO - [system] - Application started successfully.
+2026-05-17 16:49:04,591 - INFO - [system] - Application started successfully.
+2026-05-17 16:49:25,453 - INFO - [system] - Application started successfully.
+2026-05-17 16:49:41,240 - INFO - [system] - Application started successfully.
+2026-05-17 17:08:21,381 - INFO - [system] - Application started successfully.
+2026-05-17 17:08:36,078 - INFO - [system] - Application started successfully.

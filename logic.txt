@@ -1,0 +1,24 @@
+You have 20+ years of experience in field of database designer in that u are working in very reputed big company for this role 
+U know whole inside and outside each and everything in this field 
+I want U to change our database logic into our workflow which is :-
+	Main logic is to make an online type consultation system that can directly appoint doctor as per its condition ,also another option is to that the patient call the receptionist that is present in hospital so the receptionist books the appointment to the doctor then ,  Patient status must be known like general ,critical  etc that is decided by doctor or receptionist as per patient writes its initial major/minor problem and the queue is decided by the rate of disease which customer is suffering from , the queue must be assigned by receptionist as per patient has chosen as doctor is busy solving the patient problems (this applicable in both condition) , The queue must be formed according to the problems of patients , (The queuing system must form in proper using data structure and algorithms so the critical patient do not suffer) , the time slot is decided by receptionist to meet the doctor (in that time could be varied and could be put by receptionist for a perfect amount of time which is min(5)-max(25) or any time for consultation  ) , There should be limitation that patient is directly assigned by doctor for a particular time-slot otherwise it will go via receptionist that will assigned doctor for a particular patient  , NOTE :-  By patient conditions which patient has written that will go to receptionist and the receptionist will decide the queuing system and should be organized by proper manner (Queuing should not be disturbed ) , the vitals must be checked through to receptionist like spo2,bp,weight, etc ,(The doctor also can decide the patient if he want from queue to prioritize the particular patient once if he wants to for a time other wise the queue will be in ascending order or in perfectly priority wise without performing any mistakes in that )
+	Then patient is arrived to doctor and the main consultation begins in that doctor writes conditions which are patient is suffering from then the doctor will write prescriptions as per patient conditions (he/she writes medicines to patient (It can be tablet, liquid or direct injection which is given by doctor along with its dosage and timeline of dosage) , then the patient goes to pharmacist and pharmacist gives the medicines along with bill (pharmacist also takes record of medicine's like quantity , expiry etc) , then patient finally goes to billing and the final billing occurs where the medicine and consultation fees will be added (other bills can be added if any services is used by patient like x-ray, etc ) . So there will be only one entity which is Bill (no payment or payment detail )
+
+Final Verdict :- The given below are the final somewhat entities which are now present in our database as suggested by mam (Not  focusing on hospital management system rather we are now focusing online type doctor consultation system which is easy to implement without any far complexity) 
+
+> Patient 
+> Doctor 
+> Patient has medical record  (but there should be condition that patient is new or old and so on which are basic condition of an doctor appointment system)
+> then we have receptionist 
+> Option of patient appoint doctor OR the patient approach the receptionist and then receptionist will assign doctor 
+> doctor writes prescription so it will be an entity
+> there will be department
+> There would be a Pharmacist Which has Medicines , Managing of medicines etc 
+> Then there would a final billing 
+> There should a report section of patient and also of the doctor appointment system (So there would be two separate reports)
+> And that's it 
+
+
+NOTE :- connect all the logic properly and Write Data requirement then an Entity sets and its relationship properly without any mistakes ,
+For now rest ill tell you  
+The given files are the previous data which we have collected for hospital management system , So as mam suggested that where should we approach we finalize that we would be making this type of doctor consulting system which has not only the update,insert,delete etc but there would be must use of any logic that can optimize the system , So at last suggest some that type of logic or implementation which we can be applied to our project 

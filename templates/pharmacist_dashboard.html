@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+{% block title %}Pharmacist Dashboard - Billing{% endblock %}
+
+{% block head %}
+<style>
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    
+    .panel { background: var(--clr-surface); padding: var(--sp-6); border-radius: var(--radius-lg); border: 1px solid var(--clr-border); box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 80vh; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4); }
+    
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: var(--sp-3); text-align: left; border-bottom: 1px solid var(--clr-border); }
+    th { color: var(--clr-muted); font-size: var(--text-sm); font-weight: 500; text-transform: uppercase; }
+    
+    .bill-row { display: flex; justify-content: space-between; padding: var(--sp-2) 0; border-bottom: 1px solid var(--clr-border); }
+    .bill-total { font-size: 1.25rem; font-weight: 700; color: var(--clr-primary); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tab-nav mb-4" style="display: flex; gap: var(--sp-4); border-bottom: 1px solid var(--clr-border);">
+    <button class="tab-btn active" onclick="switchPharmTab('fulfillment', event)" style="padding: var(--sp-2) var(--sp-4); background: none; border: none; cursor: pointer; border-bottom: 2px solid var(--clr-primary); font-weight: 600; color: var(--clr-primary);">Fulfillment</button>
+    <button class="tab-btn" onclick="switchPharmTab('inventory', event)" style="padding: var(--sp-2) var(--sp-4); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; color: var(--clr-muted);">Inventory</button>
+    <button class="tab-btn" onclick="switchPharmTab('history', event)" style="padding: var(--sp-2) var(--sp-4); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; color: var(--clr-muted);">Dispensing History</button>
+</div>
+
+<!-- FULFILLMENT TAB -->
+<div id="tab-fulfillment" class="grid-2 pharm-tab" style="display: grid;">
+    <!-- Left Panel: Pending Prescriptions -->
+    <div class="panel">
+        <div class="header-row">
+            <h3>Pending Prescriptions</h3>
+            <div>
+                <input type="text" data-filter-table="pending-table" class="form-control" placeholder="Search pending..." style="display: inline-block; width: auto; margin-right: 10px;">
+                <button class="btn btn-outline" onclick="loadPending()">Refresh</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="pending-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="pending-tbody">
+                    <tr><td colspan="4" class="text-center color-muted">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Right Panel: Billing & Fulfillment -->
+    <div class="panel" id="billing-panel" style="display: none;">
+        <h3>Prescription Fulfillment</h3>
+        
+        <div class="card mb-4 mt-4" style="background: var(--clr-bg); padding: var(--sp-4); border: none;">
+            <p><strong>Patient:</strong> <span id="bill-patient-name"></span></p>
+            <p><strong>Doctor:</strong> <span id="bill-doctor-name"></span></p>
+            <p><strong>Diagnosis:</strong> <span id="bill-diagnosis" style="color:var(--clr-primary); font-weight:600;"></span></p>
+            <p><strong>Case Type:</strong> <span id="bill-case-status" style="font-weight:600;"></span></p>
+            <input type="hidden" id="bill-patient-id">
+            <input type="hidden" id="bill-appt-id">
+            <input type="hidden" id="bill-presc-id">
+            
+            <button class="btn btn-outline mt-3" style="width:100%;" onclick="viewPrescription()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:text-bottom; margin-right:4px;">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                View Printable Prescription
+            </button>
+        </div>
+
+        <h4 class="mb-3">Medicines to Dispense</h4>
+        <div class="table-container mb-4">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Qty</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="medicine-tbody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card mb-4" style="padding: var(--sp-4);">
+            <div class="bill-row">
+                <span>Consultation Fee:</span>
+                <span>₹ <input type="number" id="consult-fee" value="50.00" step="0.01" style="width: 80px; text-align: right;" onchange="calculateTotal()"></span>
+            </div>
+            <div class="bill-row">
+                <span>Medicine Total:</span>
+                <span>₹ <span id="medicine-total">0.00</span></span>
+            </div>
+            <div class="bill-row" style="border-bottom: none; margin-top: var(--sp-2);">
+                <strong>Grand Total:</strong>
+                <span class="bill-total">₹ <span id="grand-total">0.00</span></span>
+            </div>
+        </div>
+
+        <button class="btn" style="width: 100%; font-size: 1.1rem; padding: var(--sp-3);" onclick="generateBill()">Confirm & Generate Bill</button>
+    </div>
+    
+    <div class="panel" id="idle-panel" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--clr-muted);">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: var(--sp-4);">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <h3>Select a Prescription</h3>
+        <p>Click "Process" on any pending prescription to begin billing.</p>
+    </div>
+</div>
+
+<!-- INVENTORY TAB -->
+<div id="tab-inventory" class="panel pharm-tab" style="display: none;">
+    <div class="header-row">
+        <h3>Medicine Inventory</h3>
+        <div>
+            <input type="text" data-filter-table="inventory-table" class="form-control" placeholder="Search inventory..." style="display: inline-block; width: auto; margin-right: 10px;">
+            <button class="btn btn-outline" onclick="loadInventory()">Refresh Stock</button>
+        </div>
+    </div>
+    <div class="table-container">
+        <table id="inventory-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Medicine Name</th>
+                    <th>Stock Qty</th>
+                    <th>Unit Price</th>
+                    <th>Expiry Date</th>
+                </tr>
+            </thead>
+            <tbody id="inventory-tbody">
+                <tr><td colspan="5" class="text-center color-muted">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- HISTORY TAB -->
+<div id="tab-history" class="panel pharm-tab" style="display: none;">
+    <div class="header-row">
+        <h3>Dispensing History</h3>
+        <div>
+            <input type="text" data-filter-table="history-table" class="form-control" placeholder="Search history..." style="display: inline-block; width: auto; margin-right: 10px;">
+            <button class="btn btn-outline" onclick="loadDispensingHistory()">Refresh History</button>
+        </div>
+    </div>
+    <div class="table-container">
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Bill ID</th>
+                    <th>Patient</th>
+                    <th>Appt ID</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody id="history-tbody">
+                <tr><td colspan="5" class="text-center color-muted">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let currentPrescription = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadPending();
+        setInterval(() => {
+            if (document.getElementById('tab-fulfillment').style.display !== 'none') {
+                loadPending();
+            }
+        }, 15000); // Auto refresh every 15s if on fulfillment tab
+    });
+
+    function switchPharmTab(tabId, evt) {
+        document.querySelectorAll('.pharm-tab').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.tab-btn').forEach(el => {
+            el.classList.remove('active');
+            el.style.color = 'var(--clr-muted)';
+            el.style.borderBottomColor = 'transparent';
+            el.style.fontWeight = 'normal';
+        });
+        
+        const content = document.getElementById('tab-' + tabId);
+        content.style.display = tabId === 'fulfillment' ? 'grid' : 'block';
+        
+        if (evt) {
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.style.color = 'var(--clr-primary)';
+            evt.currentTarget.style.borderBottomColor = 'var(--clr-primary)';
+            evt.currentTarget.style.fontWeight = '600';
+        }
+
+        if (tabId === 'inventory') loadInventory();
+        if (tabId === 'history') loadDispensingHistory();
+        if (tabId === 'fulfillment') loadPending();
+    }
+
+    async function loadInventory() {
+        try {
+            const data = await apiFetch('/api/pharmacist/inventory');
+            const tbody = document.getElementById('inventory-tbody');
+            if (data.inventory && data.inventory.length > 0) {
+                let html = '';
+                data.inventory.forEach(m => {
+                    let badge = '';
+                    if (m.low_stock) badge = '<span style="color:#D97706; font-weight:600; margin-left: 8px;">⚠ LOW</span>';
+                    html += `
+                    <tr style="${m.low_stock ? 'background-color: #FEF3C7;' : ''}">
+                        <td class="mono">${m.medicine_id}</td>
+                        <td>${m.medicine_name} ${badge}</td>
+                        <td style="font-weight:600;">${m.stock_qty}</td>
+                        <td>₹${parseFloat(m.unit_price).toFixed(2)}</td>
+                        <td>${m.expiry_date ? formatDate(m.expiry_date) : '—'}</td>
+                    </tr>`;
+                });
+                tbody.innerHTML = html;
+            } else {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center color-muted">No inventory found.</td></tr>';
+            }
+        } catch (err) {
+            console.error("Error loading inventory", err);
+        }
+    }
+
+    async function loadDispensingHistory() {
+        try {
+            const data = await apiFetch('/api/pharmacist/dispensing-history');
+            const tbody = document.getElementById('history-tbody');
+            if (data.history && data.history.length > 0) {
+                let html = '';
+                data.history.forEach(h => {
+                    html += `
+                    <tr>
+                        <td>${formatDate(h.bill_date)}</td>
+                        <td class="mono">${h.bill_id}</td>
+                        <td>${h.patient_name} <br><small class="mono color-muted">${h.patient_id}</small></td>
+                        <td class="mono">${h.appointment_id}</td>
+                        <td style="font-weight:600; color:var(--clr-primary);">₹${parseFloat(h.total_amount).toFixed(2)}</td>
+                    </tr>`;
+                });
+                tbody.innerHTML = html;
+            } else {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center color-muted">No dispensing history found.</td></tr>';
+            }
+        } catch (err) {
+            console.error("Error loading history", err);
+        }
+    }
+
+    async function loadPending() {
+        try {
+            const data = await apiFetch('/api/pharmacist/pending');
+            const tbody = document.getElementById('pending-tbody');
+            if (data.pending && data.pending.length > 0) {
+                let html = '';
+                data.pending.forEach(p => {
+                    html += `
+                    <tr>
+                        <td>${formatDate(p.prescription_date)}</td>
+                        <td>${p.patient_name} <br><small class="mono color-muted">${p.patient_id}</small></td>
+                        <td>${p.doctor_name}</td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: var(--sp-1) var(--sp-2); font-size: var(--text-sm);" onclick="processPrescription('${p.prescription_id}')">Process</button>
+                        </td>
+                    </tr>`;
+                });
+                tbody.innerHTML = html;
+            } else {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center color-muted">No pending prescriptions.</td></tr>';
+            }
+        } catch (err) {
+            console.error("Error loading pending", err);
+        }
+    }
+
+    async function processPrescription(prescId) {
+        try {
+            const data = await apiFetch(`/api/pharmacist/prescription/${prescId}`);
+            if (data.prescription) {
+                currentPrescription = data.prescription;
+                renderBilling();
+            }
+        } catch (err) {
+            showToast("Failed to load prescription details", "error");
+        }
+    }
+
+    function renderBilling() {
+        document.getElementById('idle-panel').style.display = 'none';
+        document.getElementById('billing-panel').style.display = 'block';
+
+        const p = currentPrescription;
+        document.getElementById('bill-patient-name').textContent = p.patient_name || p.patient_id;
+        document.getElementById('bill-doctor-name').textContent = p.doctor_name || p.doctor_id;
+        document.getElementById('bill-diagnosis').textContent = p.diagnosis || 'N/A';
+        document.getElementById('bill-case-status').textContent = p.case_status || 'New Case';
+        document.getElementById('bill-patient-id').value = p.patient_id;
+        document.getElementById('bill-appt-id').value = p.appointment_id;
+        document.getElementById('bill-presc-id').value = p.prescription_id;
+
+        // Automatically set the suggested consultation fee (200 for new, 100 for old)
+        if (p.suggested_fee) {
+            document.getElementById('consult-fee').value = parseFloat(p.suggested_fee).toFixed(2);
+        }
+
+        const tbody = document.getElementById('medicine-tbody');
+        let medTotal = 0;
+        let html = '';
+
+        if (p.medicines && p.medicines.length > 0) {
+            p.medicines.forEach(m => {
+                const lineTotal = m.quantity * m.unit_price;
+                medTotal += lineTotal;
+                html += `
+                <tr>
+                    <td>
+                        <strong>${m.medicine_name}</strong><br>
+                        <small class="color-muted">${m.dosage} ${m.dosage_form} | ${m.frequency} x ${m.duration_days} days</small>
+                    </td>
+                    <td>${m.quantity}</td>
+                    <td>₹${parseFloat(m.unit_price).toFixed(2)}</td>
+                    <td>₹${lineTotal.toFixed(2)}</td>
+                </tr>`;
+            });
+        } else {
+            html = '<tr><td colspan="4" class="text-center color-muted">No medicines prescribed.</td></tr>';
+        }
+
+        tbody.innerHTML = html;
+        document.getElementById('medicine-total').textContent = medTotal.toFixed(2);
+        calculateTotal();
+    }
+
+    function viewPrescription() {
+        const prescId = document.getElementById('bill-presc-id').value;
+        if (!prescId) return;
+        window.open(`/api/pharmacist/prescription/${prescId}/html`, '_blank');
+    }    
+    function calculateTotal() {
+        const consultFee = parseFloat(document.getElementById('consult-fee').value) || 0;
+        const medTotal = parseFloat(document.getElementById('medicine-total').textContent) || 0;
+        const grandTotal = consultFee + medTotal;
+        document.getElementById('grand-total').textContent = grandTotal.toFixed(2);
+    }
+
+    async function generateBill() {
+        if (!currentPrescription) return;
+        
+        const totalAmount = parseFloat(document.getElementById('grand-total').textContent);
+        
+        // Prepare medicine list for stock decrement
+        const medsToUpdate = currentPrescription.medicines.map(m => ({
+            medicine_id: m.medicine_id,
+            quantity: m.quantity
+        }));
+        
+        const payload = {
+            patient_id: currentPrescription.patient_id,
+            appointment_id: currentPrescription.appointment_id,
+            total_amount: totalAmount,
+            medicines: medsToUpdate
+        };
+        
+        try {
+            const data = await apiFetch('/api/pharmacist/bill', {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+            showToast("Bill successfully generated & stock updated", "success");
+            
+            if (data.bill_id) {
+                window.open(`/api/pharmacist/bill/${data.bill_id}/print`, '_blank');
+            }
+            
+            // Reset UI
+            document.getElementById('billing-panel').style.display = 'none';
+            document.getElementById('idle-panel').style.display = 'flex';
+            currentPrescription = null;
+            
+            loadPending();
+        } catch (err) {
+            showToast(err.message, "error");
+        }
+    }
+</script>
+{% endblock %}

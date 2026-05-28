@@ -1,0 +1,203 @@
+2026-05-23 08:33:57,424 - INFO - [system] - Application started successfully.
+2026-05-23 08:34:11,349 - INFO - [system] - Application started successfully.
+2026-05-23 08:34:11,948 - INFO - [system] - Application started successfully.
+2026-05-23 08:34:13,311 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 08:34:13,563 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 08:34:13,760 - INFO - [127.0.0.1] - GET /favicon.ico - Status: 404
+2026-05-23 08:47:04,637 - WARNING - [127.0.0.1] - Failed login attempt: User 'Ramesh Patel' not found or invalid password (patient)
+2026-05-23 08:47:04,639 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-23 08:47:25,564 - WARNING - [127.0.0.1] - Failed login attempt: User 'Mithil Desai' not found or invalid password (patient)
+2026-05-23 08:47:25,565 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-23 08:47:34,078 - WARNING - [127.0.0.1] - Failed login attempt: User 'Om' not found or invalid password (patient)
+2026-05-23 08:47:34,079 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-23 08:47:43,395 - WARNING - [127.0.0.1] - Failed login attempt: User 'Om' not found or invalid password (patient)
+2026-05-23 08:47:43,396 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-23 08:47:56,045 - WARNING - [127.0.0.1] - Failed login attempt: User 'Mithil Desai' not found or invalid password (patient)
+2026-05-23 08:47:56,045 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-23 08:48:44,874 - INFO - [127.0.0.1] - Successful login: User 'Mithil Desai' as patient (PAT007)
+2026-05-23 08:48:44,875 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-23 08:48:45,447 - INFO - [127.0.0.1] - GET /patient/PAT007 - Status: 200
+2026-05-23 08:48:45,492 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-23 08:48:45,498 - INFO - [127.0.0.1] - GET /api/patient/PAT007 - Status: 200
+2026-05-23 08:48:45,591 - INFO - [127.0.0.1] - GET /api/patient/PAT007/history - Status: 200
+2026-05-23 08:48:57,995 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC001/2026-05-23 - Status: 200
+2026-05-23 08:50:50,939 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC004/2026-05-23 - Status: 200
+2026-05-23 08:50:57,058 - INFO - [127.0.0.1] - POST /api/patient/book-appointment - Status: 201
+2026-05-23 08:50:57,072 - INFO - [127.0.0.1] - GET /api/patient/PAT007 - Status: 200
+2026-05-23 08:50:59,368 - INFO - [127.0.0.1] - GET /api/patient/slots/DOC004/2026-05-23 - Status: 200
+2026-05-23 08:58:26,174 - INFO - [127.0.0.1] - Logout: User PAT007
+2026-05-23 08:58:26,176 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-23 08:58:26,224 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 08:58:26,241 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 08:58:55,128 - INFO - [127.0.0.1] - Successful login: User 'Receptionist' as receptionist (REC001)
+2026-05-23 08:58:55,129 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-23 08:58:55,715 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-23 08:58:55,768 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-23 08:58:55,772 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 08:58:55,775 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 08:59:05,792 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 08:59:15,782 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 08:59:22,048 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 08:59:26,020 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 08:59:27,703 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:01:28,301 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:01:38,679 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:01:44,019 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-23 09:01:49,023 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:01:54,416 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:01:55,756 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:01:57,082 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:02:11,639 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:02:16,764 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:02:18,406 - INFO - [127.0.0.1] - POST /api/receptionist/approve/APP014 - Status: 200
+2026-05-23 09:02:18,421 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:02:18,431 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:02:20,293 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:02:30,303 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:02:40,680 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:02:50,664 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:03:00,679 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:03:10,670 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:03:20,664 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:03:30,678 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:03:40,678 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:03:50,668 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:04:00,676 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:04:10,674 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:04:20,676 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:04:30,664 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:04:40,674 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:04:50,674 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:05:05,499 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:05:06,870 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-23 09:05:29,125 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:07:15,836 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:15:27,490 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:15:29,787 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:15:39,795 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:15:49,792 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:15:59,803 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:16:09,804 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:16:19,806 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:16:29,801 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:16:39,799 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:16:46,885 - INFO - [127.0.0.1] - Logout: User REC001
+2026-05-23 09:16:46,886 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-23 09:16:46,911 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 09:16:46,925 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 09:17:11,550 - WARNING - [127.0.0.1] - Failed login attempt: User 'Meera Nair' not found or invalid password (doctor)
+2026-05-23 09:17:11,551 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-23 09:23:06,964 - INFO - [127.0.0.1] - Successful login: User 'Dr. Meera Nair' as doctor (DOC004)
+2026-05-23 09:23:06,965 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-23 09:23:07,536 - INFO - [127.0.0.1] - GET /doctor/DOC004 - Status: 200
+2026-05-23 09:23:07,585 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:23:17,590 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:23:26,024 - INFO - [127.0.0.1] - POST /api/doctor/consult-patient/APP014 - Status: 200
+2026-05-23 09:23:26,033 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:23:27,586 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:23:37,588 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:23:47,599 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:23:57,001 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:23:57,593 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:07,589 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:17,586 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:27,587 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:37,592 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:44,403 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:24:45,466 - INFO - [127.0.0.1] - POST /api/doctor/consult - Status: 200
+2026-05-23 09:24:46,085 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:47,593 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:50,718 - INFO - [127.0.0.1] - POST /api/doctor/consult-patient/APP006 - Status: 200
+2026-05-23 09:24:50,730 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:57,594 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:24:57,874 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:24:59,444 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:24:59,758 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:00,102 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:06,690 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:07,588 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:25:17,584 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:25:27,605 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:25:37,591 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:25:43,069 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:46,769 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:47,252 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:47,584 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:25:48,968 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:49,433 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:50,846 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:51,064 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:51,850 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:52,049 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:52,247 - INFO - [127.0.0.1] - GET /api/pharmacist/medicine/search - Status: 200
+2026-05-23 09:25:57,587 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:26:07,672 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:26:17,669 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:26:27,663 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:26:37,668 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:26:47,663 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:26:57,670 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:27:46,660 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:28:04,373 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:28:07,583 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:28:15,762 - INFO - [127.0.0.1] - POST /api/doctor/consult - Status: 200
+2026-05-23 09:28:16,381 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:28:17,593 - INFO - [127.0.0.1] - GET /api/doctor/queue/DOC004 - Status: 200
+2026-05-23 09:28:19,197 - INFO - [127.0.0.1] - Logout: User DOC004
+2026-05-23 09:28:19,198 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-23 09:28:19,225 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 09:28:19,238 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 09:28:32,417 - INFO - [127.0.0.1] - Successful login: User 'Pharmacist' as pharmacist (PHA001)
+2026-05-23 09:28:32,418 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-23 09:28:32,974 - INFO - [127.0.0.1] - GET /pharmacist/PHA001 - Status: 200
+2026-05-23 09:28:33,042 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:28:37,841 - INFO - [127.0.0.1] - GET /api/pharmacist/prescription/PRE010 - Status: 200
+2026-05-23 09:28:41,237 - INFO - [127.0.0.1] - GET /api/pharmacist/prescription/PRE010/html - Status: 200
+2026-05-23 09:28:48,031 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:29:03,030 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:29:18,042 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:29:33,045 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:29:48,666 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:29:52,746 - INFO - [127.0.0.1] - GET /api/pharmacist/prescription/PRE010/html - Status: 200
+2026-05-23 09:30:03,671 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:30:18,038 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:30:26,270 - INFO - [127.0.0.1] - Medicine trie refreshed after bill BILL009
+2026-05-23 09:30:26,271 - INFO - [127.0.0.1] - POST /api/pharmacist/bill - Status: 200
+2026-05-23 09:30:26,336 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:30:26,361 - INFO - [127.0.0.1] - GET /api/pharmacist/bill/BILL009/print - Status: 200
+2026-05-23 09:30:33,028 - INFO - [127.0.0.1] - GET /api/pharmacist/pending - Status: 200
+2026-05-23 09:30:34,289 - INFO - [127.0.0.1] - GET /api/pharmacist/dispensing-history - Status: 200
+2026-05-23 09:30:38,137 - INFO - [127.0.0.1] - GET /api/pharmacist/inventory - Status: 200
+2026-05-23 09:30:41,041 - INFO - [127.0.0.1] - GET /api/pharmacist/dispensing-history - Status: 200
+2026-05-23 09:30:41,969 - INFO - [127.0.0.1] - GET /api/pharmacist/inventory - Status: 200
+2026-05-23 09:30:51,593 - INFO - [127.0.0.1] - GET /api/pharmacist/dispensing-history - Status: 200
+2026-05-23 09:34:19,501 - INFO - [127.0.0.1] - GET /api/pharmacist/inventory - Status: 200
+2026-05-23 09:41:14,632 - INFO - [127.0.0.1] - Logout: User PHA001
+2026-05-23 09:41:14,635 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-23 09:41:14,681 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 09:41:14,697 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 09:41:27,642 - INFO - [127.0.0.1] - Successful login: User 'Receptionist' as receptionist (REC001)
+2026-05-23 09:41:27,643 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-23 09:41:28,187 - INFO - [127.0.0.1] - GET /receptionist/REC001 - Status: 200
+2026-05-23 09:41:28,245 - INFO - [127.0.0.1] - GET /api/receptionist/queue - Status: 200
+2026-05-23 09:41:28,247 - INFO - [127.0.0.1] - GET /api/receptionist/doctors - Status: 200
+2026-05-23 09:41:28,251 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:41:30,365 - INFO - [127.0.0.1] - GET /api/receptionist/pending-requests - Status: 200
+2026-05-23 09:41:31,287 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-23 09:45:57,663 - INFO - [127.0.0.1] - DELETE /api/receptionist/patients/PAT007 - Status: 200
+2026-05-23 09:45:57,676 - INFO - [127.0.0.1] - GET /api/receptionist/patients/search - Status: 200
+2026-05-23 09:49:41,671 - INFO - [127.0.0.1] - Logout: User REC001
+2026-05-23 09:49:41,673 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-23 09:49:41,707 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 09:49:41,722 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 09:51:27,342 - INFO - [127.0.0.1] - New patient registered and logged in: Dhruvin Patel (PAT008)
+2026-05-23 09:51:27,344 - INFO - [127.0.0.1] - POST /api/register-patient - Status: 201
+2026-05-23 09:51:28,588 - INFO - [127.0.0.1] - GET /patient/PAT008 - Status: 200
+2026-05-23 09:51:28,629 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-23 09:51:28,633 - INFO - [127.0.0.1] - GET /api/patient/PAT008 - Status: 200
+2026-05-23 09:51:28,633 - INFO - [127.0.0.1] - GET /api/patient/PAT008/history - Status: 200
+2026-05-23 10:27:09,210 - INFO - [127.0.0.1] - Logout: User PAT008
+2026-05-23 10:27:09,212 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-23 10:27:09,242 - INFO - [127.0.0.1] - GET /logout - Status: 302
+2026-05-23 10:27:09,252 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-23 10:35:21,340 - INFO - [system] - Application started successfully.

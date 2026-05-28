@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Doctor Consulting System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        // Check and apply theme immediately before render to avoid light flashes
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div id="toast-container"></div>
+    <header style="background: var(--clr-surface); padding: var(--sp-4); border-bottom: 1px solid var(--clr-border);">
+        <div class="header-container">
+            <h1 style="font-size: var(--text-xl); color: var(--clr-primary); margin: 0; display: flex; align-items: center; gap: var(--sp-2);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--clr-primary);">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+                Doctor Consulting System
+            </h1>
+            <nav style="display: flex; gap: var(--sp-4); align-items: center;">
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
+                    <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Filled by script -->
+                    </svg>
+                    <span id="theme-text">Theme</span>
+                </button>
+                {% if session.get('user_id') %}
+                    <span id="nav-username" style="font-weight: 500; color: var(--clr-text);"></span>
+
+                    <a href="#" onclick="logoutUser(event)" style="color: var(--clr-status-no-show); font-weight: 600;">Logout</a>
+                {% else %}
+                    <a href="/">Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <script>
+        // Populate the navbar name from the client-side session
+        (function() {
+            const userJson = sessionStorage.getItem('currentUser');
+            const el = document.getElementById('nav-username');
+            if (el && userJson) {
+                try {
+                    const u = JSON.parse(userJson);
+                    el.textContent = u.name + ' (' + (u.role ? u.role.charAt(0).toUpperCase() + u.role.slice(1) : '') + ')';
+                } catch(e) {}
+            }
+        })();
+
+        async function logoutUser(e) {
+            if (e) e.preventDefault();
+            try {
+                if (typeof window.clearAllIntervals === 'function') {
+                    window.clearAllIntervals();
+                }
+                if (typeof window.stopQueueRefresh === 'function') {
+                    window.stopQueueRefresh();
+                }
+            } catch (err) {}
+            try {
+                sessionStorage.removeItem('currentUser');
+            } catch (err) {}
+            try {
+                localStorage.setItem('logged-out', Date.now().toString());
+            } catch (err) {}
+            
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+            } catch (err) {}
+            window.location.href = '/logout';
+        }
+
+        // Theme switching logic
+        function updateThemeUI(theme) {
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+            if (!icon) return;
+            if (theme === 'dark') {
+                icon.innerHTML = `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>`;
+                if (text) text.textContent = 'Light';
+            } else {
+                icon.innerHTML = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>`;
+                if (text) text.textContent = 'Dark';
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeUI(next);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            updateThemeUI(activeTheme);
+            {% if session.get('user_id') %}
+            if (typeof initGlobalSearch === 'function') {
+                initGlobalSearch();
+            }
+            {% endif %}
+        });
+    </script>
+    <main style="max-width: 1200px; margin: var(--sp-8) auto; padding: 0 var(--sp-4);">
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

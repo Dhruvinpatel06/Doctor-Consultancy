@@ -1,0 +1,50 @@
+2026-05-17 10:41:19,349 - INFO - [system] - Application started successfully.
+2026-05-17 10:44:37,209 - INFO - [system] - Application started successfully.
+2026-05-17 10:44:37,820 - INFO - [system] - Application started successfully.
+2026-05-17 10:44:39,506 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 10:45:01,880 - WARNING - [127.0.0.1] - Failed login attempt: Invalid password for user 'Ramesh Patel' (patient)
+2026-05-17 10:45:01,880 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-17 10:45:08,110 - WARNING - [127.0.0.1] - Failed login attempt: Invalid password for user 'Ramesh Patel' (patient)
+2026-05-17 10:45:08,110 - INFO - [127.0.0.1] - POST /api/login - Status: 401
+2026-05-17 10:45:09,413 - INFO - [127.0.0.1] - Successful login: User 'Ramesh Patel' as patient (PAT001)
+2026-05-17 10:45:09,414 - INFO - [127.0.0.1] - POST /api/login - Status: 200
+2026-05-17 10:45:09,959 - INFO - [127.0.0.1] - GET /patient/PAT001 - Status: 200
+2026-05-17 10:45:10,037 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 10:45:10,037 - INFO - [127.0.0.1] - GET /api/patient/PAT001/history - Status: 200
+2026-05-17 10:46:07,839 - INFO - [127.0.0.1] - GET /api/patient/doctors - Status: 200
+2026-05-17 10:46:26,059 - INFO - [127.0.0.1] - GET /api/patient/PAT001 - Status: 200
+2026-05-17 10:46:29,612 - INFO - [127.0.0.1] - POST /api/patient/book-appointment - Status: 201
+2026-05-17 10:46:56,330 - INFO - [127.0.0.1] - Logout: User PAT001
+2026-05-17 10:46:56,334 - INFO - [127.0.0.1] - POST /api/logout - Status: 200
+2026-05-17 10:46:56,405 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 10:50:24,684 - INFO - [system] - Application started successfully.
+2026-05-17 10:50:36,125 - INFO - [system] - Application started successfully.
+2026-05-17 10:51:04,719 - INFO - [system] - Application started successfully.
+2026-05-17 10:51:06,593 - INFO - [system] - Application started successfully.
+2026-05-17 10:51:08,529 - INFO - [system] - Application started successfully.
+2026-05-17 10:52:34,603 - INFO - [system] - Application started successfully.
+2026-05-17 10:54:03,266 - INFO - [system] - Application started successfully.
+2026-05-17 10:54:10,458 - INFO - [system] - Application started successfully.
+2026-05-17 10:54:10,973 - INFO - [system] - Application started successfully.
+2026-05-17 10:54:12,368 - INFO - [127.0.0.1] - GET / - Status: 200
+2026-05-17 10:58:00,446 - INFO - [system] - Application started successfully.
+2026-05-17 10:58:04,585 - INFO - [system] - Application started successfully.
+2026-05-17 10:58:06,568 - INFO - [system] - Application started successfully.
+2026-05-17 10:58:53,431 - INFO - [system] - Application started successfully.
+2026-05-17 11:15:19,268 - INFO - [system] - Application started successfully.
+2026-05-17 11:15:59,592 - INFO - [system] - Application started successfully.
+2026-05-17 11:17:52,610 - INFO - [system] - Application started successfully.
+2026-05-17 11:18:00,990 - INFO - [system] - Application started successfully.
+2026-05-17 11:18:09,363 - INFO - [system] - Application started successfully.
+2026-05-17 11:22:46,635 - INFO - [system] - Application started successfully.
+2026-05-17 11:22:54,917 - INFO - [system] - Application started successfully.
+2026-05-17 11:23:06,349 - INFO - [system] - Application started successfully.
+2026-05-17 11:23:13,623 - INFO - [system] - Application started successfully.
+2026-05-17 11:24:07,534 - INFO - [system] - Application started successfully.
+2026-05-17 11:24:09,453 - INFO - [system] - Application started successfully.
+2026-05-17 11:24:48,854 - INFO - [system] - Application started successfully.
+2026-05-17 11:25:02,426 - INFO - [system] - Application started successfully.
+2026-05-17 11:25:13,697 - INFO - [system] - Application started successfully.
+2026-05-17 11:31:27,099 - INFO - [system] - Application started successfully.
+2026-05-17 11:32:28,414 - INFO - [system] - Application started successfully.
+2026-05-17 11:33:44,335 - INFO - [system] - Application started successfully.

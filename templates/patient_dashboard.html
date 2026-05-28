@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block head %}
+<style>
+    .tab-nav { display: flex; gap: var(--sp-4); margin-bottom: var(--sp-6); border-bottom: 1px solid var(--clr-border); flex-wrap: wrap; }
+    .tab-btn { background: none; border: none; padding: var(--sp-2) var(--sp-4); font-size: var(--text-base); color: var(--clr-text-light); border-bottom: 2px solid transparent; cursor: pointer; }
+    .tab-btn.active { color: var(--clr-primary); border-bottom-color: var(--clr-primary); font-weight: 600; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .card { background: var(--clr-surface); padding: var(--sp-6); border-radius: var(--radius-md); border: 1px solid var(--clr-border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: var(--sp-4); }
+    .form-group label { display: block; margin-bottom: var(--sp-1); font-weight: 500; font-size: var(--text-sm); }
+    .form-control { width: 100%; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--clr-border); border-radius: var(--radius-sm); font-size: var(--text-base); font-family: inherit; box-sizing: border-box; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: var(--sp-4); }
+    th, td { padding: var(--sp-3); text-align: left; border-bottom: 1px solid var(--clr-border); }
+    th { background: var(--clr-bg); font-weight: 600; color: var(--clr-text-light); font-size: var(--text-sm); text-transform: uppercase; }
+
+    /* Slot picker */
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
+
+    /* Slot card base */
+    .slot-btn {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: var(--sp-3);
+        border: 2px solid var(--clr-border);
+        background: var(--clr-surface);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-align: left;
+        transition: all .18s ease;
+        line-height: 1.3;
+    }
+    .slot-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(59,130,246,0.15); border-color: var(--clr-primary); }
+    .slot-btn:active:not(:disabled) { transform: scale(0.97); }
+    .slot-btn.selected { border-color: var(--clr-primary); background: var(--clr-primary); color: white; }
+    .slot-btn.selected .slot-avail-badge { background: rgba(255,255,255,0.25); color: white; }
+
+    /* Open — 2 spots free */
+    .slot-open   { border-color: #22c55e; background: rgba(34,197,94,0.05); }
+    /* Partial — 1 spot left */
+    .slot-partial { border-color: #f59e0b; background: rgba(245,158,11,0.06); }
+    /* Full — greyed out */
+    .slot-full   { border-color: var(--clr-border); background: var(--clr-bg); opacity: 0.5; cursor: not-allowed; }
+
+    /* Mini badge inside card */
+    .slot-avail-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+    }
+    .badge-open    { background: #dcfce7; color: #16a34a; }
+    .badge-partial { background: #fef3c7; color: #b45309; }
+    .badge-full    { background: #f1f5f9; color: #94a3b8; }
+
+    /* Capacity bar */
+    .slot-bar { width: 100%; height: 3px; border-radius: 999px; background: var(--clr-border); margin-top: 4px; overflow: hidden; }
+    .slot-bar-fill { height: 100%; border-radius: 999px; }
+    .bar-open    { width: 0%;   background: #22c55e; }
+    .bar-partial { width: 50%;  background: #f59e0b; }
+    .bar-full    { width: 100%; background: #94a3b8; }
+
+
+    .step { margin-bottom: var(--sp-4); }
+    .step-label { font-size: var(--text-sm); font-weight: 600; color: var(--clr-muted); text-transform: uppercase; margin-bottom: var(--sp-2); }
+    .pending-badge { display: inline-block; background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 9999px; font-size: var(--text-sm); font-weight: 600; }
+    .queued-badge  { display: inline-block; background: #D1FAE5; color: #065F46; padding: 2px 8px; border-radius: 9999px; font-size: var(--text-sm); font-weight: 600; }
+    .completed-badge { display: inline-block; background: #DBEAFE; color: #1E40AF; padding: 2px 8px; border-radius: 9999px; font-size: var(--text-sm); font-weight: 600; }
+    .cancelled-badge { display: inline-block; background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 9999px; font-size: var(--text-sm); font-weight: 600; }
+    .in-consultation-badge { display: inline-block; background: #EDE9FE; color: #5B21B6; padding: 2px 8px; border-radius: 9999px; font-size: var(--text-sm); font-weight: 600; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: var(--sp-6);">Patient Dashboard</h2>
+
+<div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('book', event)">Book Appointment</button>
+    <button class="tab-btn" onclick="switchTab('appointments', event)">My Appointments</button>
+    <button class="tab-btn" onclick="switchTab('history', event)">Medical History</button>
+</div>
+
+<!-- Book Appointment Tab (with slot picker) -->
+<div id="tab-book" class="tab-pane active card">
+    <h3 class="mb-4">Book an Appointment</h3>
+
+    <!-- Step 1: Choose Doctor + Date -->
+    <div class="step">
+        <p class="step-label">Step 1 — Choose Doctor & Date</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--sp-3); align-items: end;">
+            <div class="form-group" style="margin:0;">
+                <label>Select Doctor</label>
+                <select id="book-doctor" class="form-control" onchange="resetSlots()">
+                    <option value="">Loading doctors…</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+                <label>Date</label>
+                <input type="date" id="book-date" class="form-control" onchange="resetSlots()">
+            </div>
+            <button class="btn btn-primary" onclick="loadSlots()">Find Slots</button>
+        </div>
+    </div>
+
+    <!-- Step 2: Pick a Slot -->
+    <div class="step" id="step-slots" style="display:none;">
+        <p class="step-label">Step 2 — Pick a Time Slot</p>
+        <div id="slot-grid" class="slot-grid"></div>
+        <input type="hidden" id="selected-slot">
+    </div>
+
+    <!-- Step 3: Complaint + Confirm -->
+    <div class="step" id="step-confirm" style="display:none;">
+        <p class="step-label">Step 3 — Describe Complaint & Confirm</p>
+        <div class="form-group" style="position: relative;">
+            <label>Initial Complaint <span style="color:var(--clr-muted); font-weight:normal;">(optional)</span></label>
+            <textarea id="book-complaint" class="form-control" rows="3" placeholder="Briefly describe your symptoms…"></textarea>
+            <div id="book-complaint-dropdown" class="autocomplete-dropdown"></div>
+        </div>
+        <div id="booking-summary" style="background:var(--clr-bg); padding:var(--sp-4); border-radius:var(--radius-sm); margin-bottom:var(--sp-4); font-size:var(--text-sm);"></div>
+        <button class="btn btn-primary" onclick="confirmBooking()">Submit Appointment Request</button>
+        <p style="margin-top:var(--sp-2); font-size:var(--text-sm); color:var(--clr-muted);">
+            ⚠ Your request will be <strong>Pending</strong> until the receptionist approves it.
+        </p>
+    </div>
+</div>
+
+<!-- My Appointments Tab -->
+<div id="tab-appointments" class="tab-pane card">
+    <h3 class="mb-4">My Appointments</h3>
+    <div id="my-appt-content"><p class="color-muted">Loading…</p></div>
+</div>
+
+<!-- Medical History Tab -->
+<div id="tab-history" class="tab-pane card">
+    <h3 class="mb-4">Medical History</h3>
+    <div id="my-hist-content"><p class="color-muted">Loading…</p></div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ─── Session ────────────────────────────────────────────────────────────────
+let currentPatientId = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const userJson = sessionStorage.getItem("currentUser");
+    if (userJson) {
+        const user = JSON.parse(userJson);
+        if (user.role === 'patient') {
+            currentPatientId = user.userId;
+        }
+    }
+    loadDoctors();
+    loadMyAppointments();
+    loadMyHistory();
+
+    // Set min date for booking to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('book-date').min = today;
+    document.getElementById('book-date').value = today;
+
+    // Wire up predictive autocomplete for complaint field
+    initPredictiveAutocomplete({
+        inputEl: document.getElementById('book-complaint'),
+        dropdownEl: document.getElementById('book-complaint-dropdown'),
+        source: [
+            "Fever and mild cough", 
+            "Severe chest pain", 
+            "Stomach ache and nausea",
+            "Headache and dizziness", 
+            "Flu-like symptoms", 
+            "Shortness of breath",
+            "Dry cough and sore throat",
+            "Back pain and muscle stiffness"
+        ]
+    });
+});
+
+// ─── Tab switcher ────────────────────────────────────────────────────────────
+function switchTab(tabId, evt) {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    if (evt) evt.currentTarget.classList.add('active');
+}
+
+// ─── Doctors dropdown ────────────────────────────────────────────────────────
+let doctorsCache = [];
+async function loadDoctors() {
+    try {
+        const data = await apiFetch('/api/patient/doctors');
+        doctorsCache = data.doctors;
+        const sel = document.getElementById('book-doctor');
+        sel.innerHTML = '<option value="">Select a Doctor</option>';
+        data.doctors.forEach(d => {
+            sel.innerHTML += `<option value="${d.doctor_id}">${d.name} — ${d.specialization}</option>`;
+        });
+    } catch (err) { showToast("Failed to load doctors", "error"); }
+}
+
+// ─── Slot picking ────────────────────────────────────────────────────────────
+let selectedSlotTime = null;
+
+function resetSlots() {
+    selectedSlotTime = null;
+    document.getElementById('selected-slot').value = '';
+    document.getElementById('step-slots').style.display = 'none';
+    document.getElementById('step-confirm').style.display = 'none';
+}
+
+async function loadSlots() {
+    const doctorId = document.getElementById('book-doctor').value;
+    const dateStr  = document.getElementById('book-date').value;
+    if (!doctorId) { showToast("Please select a doctor first", "error"); return; }
+    if (!dateStr)  { showToast("Please choose a date", "error"); return; }
+
+    try {
+        const data = await apiFetch(`/api/patient/slots/${doctorId}/${dateStr}`);
+        const grid  = document.getElementById('slot-grid');
+        document.getElementById('step-slots').style.display = 'block';
+        document.getElementById('step-confirm').style.display = 'none';
+
+        if (!data.slots || data.slots.length === 0) {
+            grid.innerHTML = '<p class="color-muted">No available slots on this date.</p>';
+            return;
+        }
+
+        grid.innerHTML = '';
+        data.slots.forEach(slot => {
+            // Read occupancy from backend (falls back gracefully if field missing)
+            const spotsLeft = slot.spots_left !== undefined ? slot.spots_left : (slot.occupied ? 0 : 2);
+            const isFull    = spotsLeft === 0;
+
+            const btn = document.createElement('button');
+            btn.className = 'slot-btn';
+            if (isFull) {
+                btn.classList.add('slot-full');
+            } else if (spotsLeft === 1) {
+                btn.classList.add('slot-partial');
+            } else {
+                btn.classList.add('slot-open');
+            }
+
+            // Badge text & styles
+            const badgeClass = isFull ? 'badge-full' : spotsLeft === 1 ? 'badge-partial' : 'badge-open';
+            const badgeText  = isFull ? 'Full'       : spotsLeft === 1 ? '1 Left'        : '2 Left';
+            const barClass   = isFull ? 'bar-full'   : spotsLeft === 1 ? 'bar-partial'   : 'bar-open';
+
+            btn.innerHTML = `
+                <span style="font-size:var(--text-sm);">${slot.start} &ndash; ${slot.end}</span>
+                <span class="slot-avail-badge ${badgeClass}">${badgeText}</span>
+                <div class="slot-bar"><div class="slot-bar-fill ${barClass}"></div></div>
+            `;
+
+            if (isFull) {
+                btn.disabled = true;
+            } else {
+                btn.addEventListener('click', () => selectSlot(slot.start, btn));
+            }
+            grid.appendChild(btn);
+        });
+    } catch (err) { showToast(err.message, "error"); }
+}
+
+
+function selectSlot(startTime, btn) {
+    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSlotTime = startTime;
+
+    // Build datetime string: YYYY-MM-DD HH:MM:SS
+    const dateStr = document.getElementById('book-date').value;
+    document.getElementById('selected-slot').value = `${dateStr} ${startTime}:00`;
+
+    // Show summary
+    const doctorId   = document.getElementById('book-doctor').value;
+    const doctorName = doctorsCache.find(d => d.doctor_id === doctorId)?.name || doctorId;
+    document.getElementById('booking-summary').innerHTML =
+        `<strong>Doctor:</strong> ${doctorName}<br>
+         <strong>Date:</strong> ${dateStr}<br>
+         <strong>Time:</strong> ${startTime}`;
+    document.getElementById('step-confirm').style.display = 'block';
+}
+
+async function confirmBooking() {
+    if (!currentPatientId) { showToast("Session expired. Please log in again.", "error"); return; }
+    const apptDatetime = document.getElementById('selected-slot').value;
+    if (!apptDatetime)    { showToast("Please select a time slot first", "error"); return; }
+
+    const payload = {
+        patient_id:           currentPatientId,
+        doctor_id:            document.getElementById('book-doctor').value,
+        initial_complaint:    document.getElementById('book-complaint').value,
+        appointment_datetime: apptDatetime,
+    };
+
+    try {
+        const data = await apiFetch('/api/patient/book-appointment', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+        });
+        showToast(`Request submitted! ID: ${data.appointment_id} — Status: ${data.status}`, "success");
+        resetSlots();
+        document.getElementById('book-complaint').value = '';
+        loadMyAppointments();
+    } catch (err) { showToast(err.message, "error"); }
+}
+
+// ─── My Appointments ─────────────────────────────────────────────────────────
+function statusBadge(status) {
+    const cls = (status || '').toLowerCase().replace(/[\s-]/g, '-');
+    return `<span class="${cls}-badge">${status}</span>`;
+}
+
+async function loadMyAppointments() {
+    if (!currentPatientId) return;
+    try {
+        const data = await apiFetch(`/api/patient/${currentPatientId}`);
+        let html = `<p style="color:var(--clr-muted); font-size:var(--text-sm); margin-bottom:var(--sp-3);">
+                        Showing appointments for <strong>${data.name}</strong></p>`;
+        if (data.appointments && data.appointments.length > 0) {
+            html += `<table>
+                <tr><th>Appt ID</th><th>Date & Time</th><th>Doctor</th><th>Complaint</th><th>Status</th></tr>`;
+            data.appointments.forEach(a => {
+                html += `<tr>
+                    <td class="mono">${a.appointment_id}</td>
+                    <td>${formatDate(a.appointment_datetime)}</td>
+                    <td>${a.doctor_name}</td>
+                    <td>${a.initial_complaint || '<span class="color-muted">—</span>'}</td>
+                    <td>${statusBadge(a.status)}</td>
+                </tr>`;
+            });
+            html += `</table>
+            <p style="font-size:var(--text-sm); color:var(--clr-muted); margin-top:var(--sp-3);">
+                <span class="pending-badge">Pending</span> = awaiting receptionist approval &nbsp;
+                <span class="queued-badge">Queued</span> = approved, waiting in queue
+            </p>`;
+        } else {
+            html += `<p class="color-muted">No appointments found.</p>`;
+        }
+        document.getElementById('my-appt-content').innerHTML = html;
+    } catch (err) {
+        document.getElementById('my-appt-content').innerHTML =
+            `<p style="color:var(--clr-status-no-show)">Error: ${err.message}</p>`;
+    }
+}
+
+// ─── Medical History ──────────────────────────────────────────────────────────
+async function loadMyHistory() {
+    if (!currentPatientId) return;
+    try {
+        const data = await apiFetch(`/api/patient/${currentPatientId}/history`);
+        let html = '';
+        if (data.length === 0) {
+            html = `<p class="color-muted">No medical history found yet.</p>`;
+        } else {
+            html += `<table>
+                <tr><th>Date</th><th>Doctor</th><th>Diagnosis</th><th>Treatment</th></tr>`;
+            data.forEach(h => {
+                html += `<tr>
+                    <td>${formatDate(h.record_date)}</td>
+                    <td>${h.doctor_name}</td>
+                    <td>${h.diagnosis || 'N/A'}</td>
+                    <td>${h.treatment || 'N/A'}</td>
+                </tr>`;
+            });
+            html += `</table>`;
+        }
+        document.getElementById('my-hist-content').innerHTML = html;
+    } catch (err) {
+        document.getElementById('my-hist-content').innerHTML =
+            `<p style="color:var(--clr-status-no-show)">Error: ${err.message}</p>`;
+    }
+}
+</script>
+{% endblock %}
